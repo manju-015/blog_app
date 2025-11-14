@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<div class="jumbotron bg-light p-5 rounded">
+  <h1 class="display-4">Welcome to BlogApp!</h1>
+  <p class="lead">Share your thoughts, ideas, and stories with the world.</p>
+  <hr class="my-4">
+  <p>Create an account to start posting your own blogs, or browse through existing content.</p>
+  <% if(!locals.user) { %>
+    <a class="btn btn-primary btn-lg me-2" href="/register" role="button">Register</a>
+    <a class="btn btn-outline-primary btn-lg" href="/login" role="button">Login</a>
+  <% } else { %>
+    <a class="btn btn-primary btn-lg" href="/blogs/create" role="button">Create a Blog</a>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

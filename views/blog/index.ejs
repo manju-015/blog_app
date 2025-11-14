@@ -1,0 +1,70 @@
+<%- include('../partials/header') %>
+
+<div class="row">
+  <div class="col-md-8">
+    <h1 class="mb-4">Latest Blogs</h1>
+    
+    <% if(blogs.length === 0) { %>
+      <div class="alert alert-info">No blogs have been created yet.</div>
+      <%} else { %>
+    
+    <% blogs.forEach(blog => { %>
+      <div class="card mb-4">
+        <div class="card-body">
+          <div class="row">
+            <% if(blogs.image) { %>
+            <div class="col-md-4 mb-3 mb-md-0">
+              <img src="<%= blog.image %>" class="img-fluid rounded" alt="<%= blog.title %>">
+            </div>
+            <%}%>
+            <div class="col-md-8">
+              <h2 class="card-title"><%= blog.title %></h2>
+              <p class="card-text text-muted">
+                <small>
+                  Posted by <%= blog.user.name %> on 
+                  <%= new Date(blog.date).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                  }) %>
+                </small>
+              </p>
+              <% console.log(blog.content); %>
+              <p class="card-text">
+                <%= blog.content ? blog.content : '--' %>
+              </p>
+              <a href="/blogs/<%= blog._id %>" class="btn btn-primary">Read More</a>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer text-muted">
+          <i class="fas fa-heart me-1"></i> <%= blog.likes.length %> likes
+          <i class="fas fa-comment ms-3 me-1"></i> <%= blog.comments.length %> comments
+        </div>
+      </div>
+    <% }) %>
+    <% } %>
+  </div>
+  
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        About BlogApp
+      </div>
+      <div class="card-body">
+        <p class="card-text">
+          Welcome to BlogApp, a place to share your thoughts and ideas with the world.
+          Create an account to start posting your own blogs.
+        </p>
+        <% if(!user) { %>
+          <a href="/register" class="btn btn-primary me-2">Register</a>
+          <a href="/login" class="btn btn-outline-primary">Login</a>
+        <% } else { %>
+          <a href="/blogs/create" class="btn btn-primary">Create a Blog</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

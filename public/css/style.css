@@ -1,0 +1,39 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  main {
+    flex: 1;
+  }
+  
+  footer {
+    margin-top: auto;
+  }
+  
+  .card-img-top {
+    height: 300px;
+    object-fit: cover;
+  }
+  
+  /* For blog list images */
+  .card img.img-fluid {
+    height: 150px;
+    object-fit: cover;
+  }
+  
+  /* Like button hover effect */
+  .like-btn:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s;
+  }
+  
+  /* Admin dashboard cards */
+  .card.bg-primary, .card.bg-success, .card.bg-info {
+    transition: transform 0.3s;
+  }
+  
+  .card.bg-primary:hover, .card.bg-success:hover, .card.bg-info:hover {
+    transform: translateY(-5px);
+  }
